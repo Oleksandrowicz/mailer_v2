@@ -1,4 +1,4 @@
-[![CI](https://github.com/yuriikot2010/mailer/actions/workflows/ci.yml/badge.svg)](https://github.com/yuriikot2010/mailer/actions/workflows/ci.yml)
+<!-- [![CI](https://github.com/yuriikot2010/mailer/actions/workflows/ci.yml/badge.svg)](https://github.com/yuriikot2010/mailer/actions/workflows/ci.yml) -->
 ![Node.js 24](https://img.shields.io/badge/Node.js-24-5fa04e?logo=nodedotjs&logoColor=white)
 ![Next.js 16.5](https://img.shields.io/badge/Next.js-16.5-000000?logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
@@ -250,7 +250,7 @@ mailer/
 **Локальна розробка**
 
 ```bash
-git clone https://github.com/yuriikot2010/mailer.git
+git clone https://github.com/Oleksandrowicz/mailer.git
 cd mailer
 npm ci
 cp .env.example .env      # для розробки вистачає значень за замовчуванням
@@ -281,7 +281,7 @@ npm run dev
 
 Застосунок — це Node-сервер із SQLite, тому **GitHub Pages не підійде**, а от Codespaces — так: це повноцінна Linux-машина з Node 24 і Docker.
 
-1. У репозиторії натисніть **Code → Codespaces → Create codespace on main** (або `gh codespace create -r yuriikot2010/mailer`).
+1. У репозиторії натисніть **Code → Codespaces → Create codespace on main** (або `gh codespace create -r Oleksandrowicz/mailer_v2`).
 2. `.devcontainer/devcontainer.json` сам поставить Node 24, Docker-in-Docker та GitHub CLI і виконає `npm ci`.
 3. Запустіть `npm run dev` у терміналі Codespaces — порт **3000** forwardиться автоматично й відкривається у браузері (домен виду `https://<name>-3000.app.github.dev`; він дозволений через `allowedDevOrigins` у `next.config.ts`).
 4. За бажанням: `docker compose up -d --build` усередині Codespaces (Docker-in-Docker) і стек моніторингу на портах 9090/3001 — вони також forwardені.
@@ -631,7 +631,7 @@ GET-ендпоінти не підпадають під rate limit (він ли�
 1. `docker build -t mailer:<sha>`.
 2. `docker run` із прапорцями hardening: `--read-only --tmpfs /tmp --tmpfs /app/.next/cache --security-opt no-new-privileges --cap-drop ALL` і тестовим `APP_SECRET`.
 3. Smoke-тест проти контейнера; друк статусу здоров'я й логів (`if: always()`).
-4. Лише для push (гілка `main` чи тег `v*`): login у GHCR через `GITHUB_TOKEN` і публікація `ghcr.io/yuriikot2010/mailer:<ref_name>` та `:latest` (кеш шарів — у GitHub Actions Cache).
+4. Лише для push (гілка `main` чи тег `v*`): login у GHCR через `GITHUB_TOKEN` і публікація `ghcr.io/Oleksandrowicz/mailer_v2:<ref_name>` та `:latest` (кеш шарів — у GitHub Actions Cache).
 
 **Що робить розгортання відтворюваним**
 
@@ -694,5 +694,5 @@ GET-ендпоінти не підпадають під rate limit (він ли�
 ## Ліцензія та подяки
 
 - Проєкт розповсюджується за ліцензією **MIT** — повний текст у файлі [LICENSE](LICENSE).
-- Вихідний Flask-застосунок і сама ідея завдання — **[Oleksandrowicz/mailer](https://github.com/Oleksandrowicz/mailer)**; дякуємо авторові за відправну точку.
+- Вихідний Flask-застосунок і сама ідея завдання — **[Oleksandrowicz/mailer](https://github.com/Oleksandrowicz/mailer)**;
 - Використані відкриті бібліотеки: [Next.js](https://nextjs.org/), [React](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [zod](https://zod.dev/), [pino](https://getpino.io/), [prom-client](https://github.com/siimon/prom-client), [Vitest](https://vitest.dev/), [lucide](https://lucide.dev/), [next-themes](https://github.com/pacocoursey/next-themes), [Inter](https://rsms.me/inter/), [rotating-file-stream](https://github.com/iccicci/rotating-file-stream), [Prometheus](https://prometheus.io/), [Grafana](https://grafana.com/).
