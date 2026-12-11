@@ -13,7 +13,7 @@
 
 | | |
 |---|---|
-| **Репозиторій** | <https://github.com/yuriikot2010/mailer> (форк [Oleksandrowicz/mailer](https://github.com/Oleksandrowicz/mailer)) |
+| **Репозиторій** | <https://github.com/Oleksandrowicz/mailer_v2> |
 | **Стек** | Next.js 16.5 (App Router) · TypeScript · Tailwind CSS 4 · React 19.3 · Node 24 (`node:sqlite`) |
 | **Екран** | три сторінки — **Огляд** `/`, **Розсилка** `/compose`, **Журнал** `/journal` — плюс постійна сторінка листа `/messages/[id]` і JSON API `/api/*` |
 | **Запуск** | `npm ci` → `cp .env.example .env` → `npm run dev` → <http://localhost:3000> |
