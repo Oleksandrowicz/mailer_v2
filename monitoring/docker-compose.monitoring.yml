@@ -1,0 +1,46 @@
+# Optional monitoring stack: Prometheus scrapes /api/metrics, Grafana shows it.
+#
+#   docker compose -f docker-compose.yml up -d --build        # the app first
+#   docker compose -f monitoring/docker-compose.monitoring.yml up -d
+#   → Grafana http://localhost:3001 (admin / admin, change GRAFANA_ADMIN_PASSWORD)
+#
+# Prometheus reaches the app through host.docker.internal (Docker Desktop on
+# Windows/macOS, host-gateway mapping on Linux). If BASIC_AUTH is enabled on the
+# app, uncomment the basic_auth block in prometheus/prometheus.yml.
+
+services:
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    container_name: mailer-prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.4.0
+    container_name: mailer-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:

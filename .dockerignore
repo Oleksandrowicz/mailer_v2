@@ -1,0 +1,28 @@
+.git
+.github
+.next
+out
+node_modules
+coverage
+.vscode
+.idea
+npm-debug.log*
+
+# secrets and local data never enter the image
+.env
+.env.*
+!.env.example
+data
+logs
+
+# not needed inside the image
+tests
+scripts
+monitoring
+docs
+design-system
+README.md
+.dockerignore
+Dockerfile
+docker-compose*.yml
+vitest.config.ts

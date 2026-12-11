@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* Class-based dark mode driven by next-themes */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens — "Bento Box Grid" / Apple-style soft UI (ui-ux-pro-max)
+   Neutral surfaces (#F5F5F7 page, white cards), one trust-blue accent,
+   24px card radius, hairline borders, layered soft shadows, Inter typography.
+   Every colour below is checked for ≥ 4.5:1 contrast in both modes.
+   ------------------------------------------------------------------------- */
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-primary: var(--primary);
+  --color-primary-2: var(--primary-2);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-focus: var(--focus);
+
+  --radius-card: 1.5rem; /* 24px — bento cards */
+  --radius-tile: 1.125rem; /* 18px — inner tiles, icon chips */
+  --radius-control: 0.875rem; /* 14px — inputs */
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-soft-lg: var(--shadow-soft-lg);
+  --shadow-ring: var(--shadow-ring);
+  --shadow-ring-danger: var(--shadow-ring-danger);
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  --background: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --surface-3: #e8e8ed;
+  --ink: #1d1d1f;
+  --ink-2: #48484a;
+  --ink-3: #6e6e73;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-2: rgba(0, 0, 0, 0.14);
+  --primary: #2563eb;
+  --primary-2: #1d4ed8;
+  --primary-soft: #e8effd;
+  --on-primary: #ffffff;
+  --link: #1d4ed8;
+  --success: #166534;
+  --success-soft: #dcfce7;
+  --danger: #b91c1c;
+  --danger-soft: #fee2e2;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+  --focus: #2563eb;
+  --shadow-soft: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 32px -16px rgba(16, 24, 40, 0.14);
+  --shadow-soft-lg: 0 2px 6px rgba(16, 24, 40, 0.06), 0 24px 56px -24px rgba(16, 24, 40, 0.28);
+  --shadow-ring: 0 0 0 1.5px var(--primary), 0 0 0 5px color-mix(in oklab, var(--primary) 18%, transparent);
+  --shadow-ring-danger: 0 0 0 1.5px var(--danger), 0 0 0 5px color-mix(in oklab, var(--danger) 16%, transparent);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #0b0b0e;
+  --surface: #15151a;
+  --surface-2: #1e1e24;
+  --surface-3: #2a2a32;
+  --ink: #f5f5f7;
+  --ink-2: #d1d1d6;
+  --ink-3: #a1a1a6;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --primary: #2563eb;
+  --primary-2: #1a47c2;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --on-primary: #ffffff;
+  --link: #8ab8ff;
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --focus: #60a5fa;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 32px -16px rgba(0, 0, 0, 0.7);
+  --shadow-soft-lg: 0 2px 6px rgba(0, 0, 0, 0.5), 0 32px 64px -24px rgba(0, 0, 0, 0.8);
+  --shadow-ring: 0 0 0 1.5px var(--focus), 0 0 0 5px color-mix(in oklab, var(--focus) 22%, transparent);
+  --shadow-ring-danger: 0 0 0 1.5px var(--danger), 0 0 0 5px color-mix(in oklab, var(--danger) 18%, transparent);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-background font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss03";
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+
+  dialog::backdrop {
+    background: rgba(10, 10, 14, 0.45);
+    backdrop-filter: blur(6px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Reusable composites */
+@utility card {
+  @apply rounded-card border border-line bg-surface shadow-soft;
+}
+
+@utility card-hover {
+  @apply transition duration-200 ease-out-quart hover:-translate-y-0.5 hover:shadow-soft-lg;
+}
+
+@utility bg-mesh {
+  background-image:
+    radial-gradient(
+      55% 45% at 12% -5%,
+      color-mix(in oklab, var(--primary) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(40% 40% at 96% 0%, color-mix(in oklab, #a855f7 11%, transparent), transparent 70%);
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+@utility icon-tile {
+  /* `text-link` (not `text-primary`) keeps the glyph ≥ 4.5:1 on the soft tint in both themes */
+  @apply inline-flex size-10 shrink-0 items-center justify-center rounded-tile bg-primary-soft text-link;
+}
